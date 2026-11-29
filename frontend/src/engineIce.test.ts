@@ -3,7 +3,7 @@ import {
     hasEngineIceRisk,
     insertEngineIce,
     minimumEngineIceRh,
-} from "./engineIce.ts"
+} from "./engineIce.js"
 
 // +10°C and warmer is NO even when saturated.
 assert.equal(hasEngineIceRisk(20, 20), false)
