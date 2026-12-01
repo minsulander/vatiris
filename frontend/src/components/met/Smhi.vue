@@ -30,7 +30,7 @@ import useEventBus from "@/eventbus"
 import { CARTO_LIGHT_NOLABELS_URL } from "@/basemap"
 
 const BASE_URL = CARTO_LIGHT_NOLABELS_URL
-const SMHI_URL = "https://api.vatiris.se/smhi-tile2" // "https://wts.smhi.se/tile/"
+const SMHI_URL = "https://api.vatiris.se/smhi-tile" // "https://wts.smhi.se/wms/"
 const ECHARTS_URL =
     "https://api.vatiris.se/echarts-wfs?service=WFS&version=1.1.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:3857"
 const AIRPORTS = [
@@ -119,6 +119,7 @@ onMounted(() => {
             layers: "baltrad:radarcomp-lightning_sweden_wpt",
             time: time.value,
             dim_reftime: "",
+            token: "wpt",
         },
         serverType: "geoserver",
         projection: "EPSG:900913",
