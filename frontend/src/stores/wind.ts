@@ -148,10 +148,21 @@ export const useWindStore = defineStore("wind", () => {
             return { headWind: 0, crossWind: 0, crossWindDir: "VRB" }
         if (windDirection === "VRB") return { headWind: 0, crossWind: 0, crossWindDir: "VRB" }
         if (typeof windDirection === "string") windDirection = parseInt(windDirection)
-        const angle = Math.abs(windDirection - runwayHeading)
+        
+        // Handle calm wind (speed 0) - components should be 0
+        if (windSpeed === 0 || isNaN(windSpeed)) {
+            return { headWind: 0, crossWind: 0, crossWindDir: "" }
+        }
+        
+        // Validate windDirection is a valid number
+        if (isNaN(windDirection as number)) {
+            return { headWind: 0, crossWind: 0, crossWindDir: "VRB" }
+        }
+        
+        const angle = Math.abs((windDirection as number) - runwayHeading)
         const headWind = Math.round(windSpeed * Math.cos((angle * Math.PI) / 180))
         const crossWind = Math.abs(Math.round(windSpeed * Math.sin((angle * Math.PI) / 180)))
-        const crossWindDir = (windDirection - runwayHeading + 360) % 360 > 180 ? "L" : "R"
+        const crossWindDir = ((windDirection as number) - runwayHeading + 360) % 360 > 180 ? "L" : "R"
         return { headWind, crossWind, crossWindDir }
     }
 
@@ -162,7 +173,7 @@ export const useWindStore = defineStore("wind", () => {
         const runways = getRunwaysForAirport(icao)
 
         const windData = {
-            direction: parsed.wind.degrees || parsed.wind.direction,
+            direction: parsed.wind.degrees ?? parsed.wind.direction,
             speed: parsed.wind.speed,
             unit: parsed.wind.unit,
             gust: parsed.wind.gust,
@@ -172,13 +183,13 @@ export const useWindStore = defineStore("wind", () => {
                 {
                     name: rwy.le.name,
                     heading: rwy.le.heading,
-                    direction: parsed.wind?.degrees || parsed.wind?.direction,
+                    direction: parsed.wind?.degrees ?? parsed.wind?.direction,
                     speed: parsed.wind?.speed,
                     gust: parsed.wind?.gust,
                     variableFrom: parsed.wind?.minVariation,
                     variableTo: parsed.wind?.maxVariation,
                     ...calculateWindComponents(
-                        parsed.wind?.degrees || parsed.wind?.direction,
+                        parsed.wind?.degrees ?? parsed.wind?.direction,
                         parsed.wind?.speed || 0,
                         rwy.le.heading,
                     ),
@@ -186,13 +197,13 @@ export const useWindStore = defineStore("wind", () => {
                 {
                     name: rwy.he.name,
                     heading: rwy.he.heading,
-                    direction: parsed.wind?.degrees || parsed.wind?.direction,
+                    direction: parsed.wind?.degrees ?? parsed.wind?.direction,
                     speed: parsed.wind?.speed,
                     gust: parsed.wind?.gust,
                     variableFrom: parsed.wind?.minVariation,
                     variableTo: parsed.wind?.maxVariation,
                     ...calculateWindComponents(
-                        parsed.wind?.degrees || parsed.wind?.direction,
+                        parsed.wind?.degrees ?? parsed.wind?.direction,
                         parsed.wind?.speed || 0,
                         rwy.he.heading,
                     ),

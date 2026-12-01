@@ -93,6 +93,9 @@ app.use("/lara", aupRoutes)
 import striptvRoutes from "./routes/striptv"
 app.use("/striptv", striptvRoutes)
 
+import smhiRoutes from "./routes/smhi"
+app.use("/smhi", smhiRoutes)
+
 app.use(express.static("public"))
 app.get(/.*/, (req, res) => {
     res.status(404).send()
