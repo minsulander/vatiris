@@ -116,6 +116,7 @@ const menuItems = reactive({
             ESSA: "striptv-essa",
             // ESGG added when GET /striptv/esgg returns a stream URL
         } as { [key: string]: string },
+        "FSS MAP": "fss-map",
     },
     ATFCM: {
         ECFMP: "ECFMP",
@@ -215,6 +216,7 @@ const menuItems = reactive({
             EVRR: "wikipdf-loa-evrr",
             EETT: "wikipdf-loa-eett",
             EPWW: "wikipdf-loa-epww",
+            FSS: "wikipdf-loa-fss",
         },
         // QuickRef: {
         //     "ESGG TWR/APP": "wikipdf-quickref-esgg-twr-app",

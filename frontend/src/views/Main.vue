@@ -349,6 +349,13 @@ const availableWindows = shallowReactive({
         width: 800,
         height: 600,
     },
+    "fss-map": {
+        title: "FSS MAP",
+        component: Iframe,
+        props: { src: "https://fss-map.lusep.fi/" },
+        width: 900,
+        height: 700,
+    },
     windrose: {
         title: "Windrose",
         component: Windrose,
