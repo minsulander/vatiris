@@ -424,14 +424,14 @@ const applySimpleSession = () => {
 }
 
 const sessionTimeClass1 = computed(() => {
-    const breakable = canGoOnBreak(matchedController1.value)
-    const showDuration = breakable || (settings.plsLogic === "simple" && matchedController1.value)
-    if (showDuration) {
+    // Simple mode is display-only — never warn with yellow/red session colors.
+    if (settings.plsLogic === "simple") return "text-grey"
+
+    if (canGoOnBreak(matchedController1.value)) {
         const minutes = moment(currentTime.value).diff(sessionStartTime1.value, "minute")
-        const pointer = breakable ? " cursor-pointer" : ""
-        if (minutes >= 120) return `text-red-darken-1${pointer}`
-        else if (minutes >= 90) return `text-yellow-darken-2${pointer}`
-        else return `text-grey${pointer}`
+        if (minutes >= 120) return "text-red-darken-1 cursor-pointer"
+        else if (minutes >= 90) return "text-yellow-darken-2 cursor-pointer"
+        else return "text-grey cursor-pointer"
     }
     return "text-grey"
 })
