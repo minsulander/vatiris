@@ -98,6 +98,38 @@
                 Display fan icon for propeller-driven aircraft from ESGG.
             </p>
 
+            <h2 class="mt-6">Events</h2>
+
+            <v-text-field
+                v-model="settings.vatcanEventCode"
+                label="VATCAN event code"
+                density="compact"
+                variant="outlined"
+                hide-details="auto"
+                class="mt-2"
+                style="max-width: 28rem"
+            />
+            <p class="text-caption text-grey mt-1 mb-2" style="max-width: 36rem">
+                Empty disables EVT. When set (default <code>jqSyN</code>), lists show green
+                <strong>E</strong> for pilots whose CID is on the VATCAN Bookings event list.
+                Marks only appear <strong>12 Dec 2026 1430z – 13 Dec 2026 0100z</strong> for
+                traffic <strong>to ESNQ, EFRO, or ENTC</strong>.
+            </p>
+
+            <v-switch
+                color="white"
+                base-color="grey-darken-1"
+                hide-details
+                label="FSS RENE marks"
+                v-model="settings.fssReneEnabled"
+                class="mt-2"
+            />
+            <p class="text-caption text-grey ml-13" style="margin-top: -15px; max-width: 36rem">
+                Poll Fly and See Santa release slots. Shows green <strong>R</strong> (released),
+                orange <strong>P</strong> (pending), or red <strong>N</strong> (not released) —
+                only 12–13 Dec 2026 for arrivals to ESNQ, EFRO, or ENTC.
+            </p>
+
             <h2 class="mt-6">Integrations</h2>
 
             <v-row class="mt-2">

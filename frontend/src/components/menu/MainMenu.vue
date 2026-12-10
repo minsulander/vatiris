@@ -100,6 +100,18 @@ const menuItems = reactive({
     eCharts: "echarts",
     Flight: {
         "ARR DEP": "arrdep",
+        TOMTE: {
+            "Tomte ARR/DEP": "tomte-arrdep",
+            "Tomte DEP": "tomte-dep",
+            "MISMO Arr EFRO": "tomte-mismo",
+            "PERKE Arr EFKT": "tomte-perke",
+            "ESNQ ARR/DEP": "tomte-esnq-arrdep",
+            "ESNQ DEP": "tomte-esnq-dep",
+            "ESNQ ARR": "tomte-esnq-arr",
+            "ENTC ARR/DEP": "tomte-entc-arrdep",
+            "ENTC DEP": "tomte-entc-dep",
+            "ENTC ARR": "tomte-entc-arr",
+        },
         STRIPVIEW: {
             ESSA: "striptv-essa",
             // ESGG added when GET /striptv/esgg returns a stream URL

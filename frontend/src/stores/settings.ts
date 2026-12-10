@@ -21,6 +21,10 @@ export const useSettingsStore = defineStore("settings", () => {
     const showSlow = ref(true)
     const colorfulArrDep = ref(true)
     const showSectorCoverage = ref(true)
+    /** VATCAN Bookings event code for EVT marks (jqSyN = current Santa event). */
+    const vatcanEventCode = ref("jqSyN")
+    /** Poll FSS release slots for RENE / P / NO R marks. */
+    const fssReneEnabled = ref(true)
 
     // settings stored in localStorage (device specific)
     const customPdfBrowser = ref(localStorage.customPdfBrowser == "true" || !browserHasPDFViewer())
@@ -58,6 +62,8 @@ export const useSettingsStore = defineStore("settings", () => {
             showSlow,
             colorfulArrDep,
             showSectorCoverage,
+            vatcanEventCode,
+            fssReneEnabled,
         ],
         () => {
             // PLS logic validation
@@ -102,6 +108,8 @@ export const useSettingsStore = defineStore("settings", () => {
                 showSlow: showSlow.value,
                 colorfulArrDep: colorfulArrDep.value,
                 showSectorCoverage: showSectorCoverage.value,
+                vatcanEventCode: vatcanEventCode.value,
+                fssReneEnabled: fssReneEnabled.value,
             }
             localStorage.settings = JSON.stringify(settings)
             if (Date.now() - lastLoadTime > 3000 && auth.user) {
@@ -158,6 +166,8 @@ export const useSettingsStore = defineStore("settings", () => {
         if ("showSlow" in settings) showSlow.value = settings.showSlow
         if ("colorfulArrDep" in settings) colorfulArrDep.value = settings.colorfulArrDep
         if ("showSectorCoverage" in settings) showSectorCoverage.value = settings.showSectorCoverage
+        if ("vatcanEventCode" in settings) vatcanEventCode.value = settings.vatcanEventCode
+        if ("fssReneEnabled" in settings) fssReneEnabled.value = settings.fssReneEnabled
         // Legacy support: migrate showPropeller to showSlow
         if ("showPropeller" in settings && !("showSlow" in settings)) {
             showSlow.value = settings.showPropeller
@@ -203,6 +213,8 @@ export const useSettingsStore = defineStore("settings", () => {
         showSlow,
         colorfulArrDep,
         showSectorCoverage,
+        vatcanEventCode,
+        fssReneEnabled,
         customPdfBrowser,
     }
 })

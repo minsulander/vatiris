@@ -55,7 +55,17 @@
                 >
                 </v-btn>
             </td>
-            <td class="font-weight-medium">{{ dep.callsign }}</td>
+            <td class="font-weight-medium">
+                {{ dep.callsign
+                }}<span
+                    v-for="mark in eventMarks.marksFor(dep.callsign, dep.ades)"
+                    :key="mark.letter + mark.className"
+                    class="event-mark"
+                    :class="mark.className"
+                    :title="mark.title"
+                    >{{ mark.letter }}</span
+                >
+            </td>
             <td class="type-cell" :class="{ 'wtc-not-medium': isNotMediumWTC(dep.type) }">
                 {{ dep.type
                 }}<template v-for="hint in [esggPushHint(dep)]" :key="dep.callsign + '-esgg-push'">
@@ -271,6 +281,25 @@ table.colorful tr:nth-child(odd) {
 table td {
     user-select: auto;
 }
+.event-mark {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    margin-left: 0.35em;
+    line-height: 1;
+}
+.event-mark-e,
+.event-mark-r {
+    color: #006600;
+}
+.event-mark-p {
+    color: #d97700;
+}
+.event-mark-n {
+    color: #b71c1c;
+}
 table td.airport-cell {
     position: relative;
     white-space: nowrap;
@@ -402,6 +431,7 @@ import { useIfpsStore } from "@/stores/ifps"
 import { useDeparturesForCdmStore } from "@/stores/departuresForCdm"
 import { setCdmPrefill } from "@/cdmPrefill"
 import { useSettingsStore } from "@/stores/settings"
+import { useEventMarksStore } from "@/stores/eventMarks"
 import { useWxStore } from "@/stores/wx"
 import { useEaipStore } from "@/stores/eaip"
 import { computed, onMounted, onUnmounted, ref, watch, type PropType } from "vue"
@@ -440,8 +470,10 @@ const airportStore = useAirportStore()
 const aircraftStore = useAircraftStore()
 const vatfsp = useVatfspStore()
 const settings = useSettingsStore()
+const eventMarks = useEventMarksStore()
 const wx = useWxStore()
 const eaip = useEaipStore()
+
 const { manualRunwayOverride } = useFspRunway()
 const ifps = useIfpsStore()
 const departuresForCdm = useDeparturesForCdmStore()
@@ -781,13 +813,16 @@ function hasAirportActions(icao?: string, field?: "adep" | "ades") {
 }
 
 let esdataSubscription: any = undefined
+let unsubEventMarks: (() => void) | undefined
 onMounted(() => {
     esdataSubscription = esdata.subscribe()
+    unsubEventMarks = eventMarks.subscribe()
     loadOptions()
 })
 
 onUnmounted(() => {
     esdata.unsubscribe(esdataSubscription)
+    unsubEventMarks?.()
 })
 
 watch([sortBy, sortDescending], () => {

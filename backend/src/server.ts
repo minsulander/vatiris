@@ -96,6 +96,9 @@ app.use("/striptv", striptvRoutes)
 import smhiRoutes from "./routes/smhi"
 app.use("/smhi", smhiRoutes)
 
+import eventMarksRoutes from "./routes/event-marks"
+app.use("/event-marks", eventMarksRoutes)
+
 app.use(express.static("public"))
 app.get(/.*/, (req, res) => {
     res.status(404).send()

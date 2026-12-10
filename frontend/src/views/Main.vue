@@ -76,6 +76,7 @@ import Pdf from "@/components/Pdf.vue"
 import About from "@/components/About.vue"
 import ATCBookings from "@/components/ATCBookings.vue"
 import ArrDep from "@/components/flight/ArrDep.vue"
+import TomteList from "@/components/flight/TomteList.vue"
 import StripTvEssa from "@/components/striptv/StripTvEssa.vue"
 import StripTvStream from "@/components/striptv/StripTvStream.vue"
 import useEventBus from "@/eventbus"
@@ -258,6 +259,76 @@ const availableWindows = shallowReactive({
         component: ArrDep,
         width: 680,
         height: 400,
+    },
+    "tomte-arrdep": {
+        title: "Tomte ARR/DEP",
+        component: TomteList,
+        props: { listId: "tomte-arrdep" },
+        width: 260,
+        height: 320,
+    },
+    "tomte-dep": {
+        title: "Tomte DEP",
+        component: TomteList,
+        props: { listId: "tomte-dep" },
+        width: 260,
+        height: 320,
+    },
+    "tomte-mismo": {
+        title: "MISMO Arr EFRO",
+        component: TomteList,
+        props: { listId: "tomte-mismo" },
+        width: 260,
+        height: 320,
+    },
+    "tomte-perke": {
+        title: "PERKE Arr EFKT",
+        component: TomteList,
+        props: { listId: "tomte-perke" },
+        width: 260,
+        height: 320,
+    },
+    "tomte-esnq-arrdep": {
+        title: "ESNQ ARR/DEP",
+        component: TomteList,
+        props: { listId: "tomte-esnq-arrdep" },
+        width: 260,
+        height: 320,
+    },
+    "tomte-esnq-dep": {
+        title: "ESNQ DEP",
+        component: TomteList,
+        props: { listId: "tomte-esnq-dep" },
+        width: 260,
+        height: 320,
+    },
+    "tomte-esnq-arr": {
+        title: "ESNQ ARR",
+        component: TomteList,
+        props: { listId: "tomte-esnq-arr" },
+        width: 260,
+        height: 320,
+    },
+    "tomte-entc-arrdep": {
+        title: "ENTC ARR/DEP",
+        component: TomteList,
+        props: { listId: "tomte-entc-arrdep" },
+        width: 260,
+        height: 320,
+    },
+    "tomte-entc-dep": {
+        title: "ENTC DEP",
+        component: TomteList,
+        props: { listId: "tomte-entc-dep" },
+        width: 260,
+        height: 320,
+    },
+    "tomte-entc-arr": {
+        title: "ENTC ARR",
+        component: TomteList,
+        props: { listId: "tomte-entc-arr" },
+        width: 260,
+        height: 320,
     },
     "striptv-essa": {
         title: "STRIPVIEW ESSA",
