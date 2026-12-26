@@ -8,12 +8,28 @@ const eaip = Router()
 
 let eaipIndex = {} as any
 let eaipIndexTimestamp = 0
+let crawlInProgress: Promise<any> | undefined
+
+// Only replace the cached index once a crawl has completed successfully, and share
+// an in-progress crawl between concurrent requests.
+async function refreshIndex() {
+    if (!crawlInProgress) {
+        crawlInProgress = crawlAIP()
+            .then((index) => {
+                eaipIndex = index
+                eaipIndexTimestamp = Date.now()
+                return index
+            })
+            .finally(() => {
+                crawlInProgress = undefined
+            })
+    }
+    return crawlInProgress
+}
 
 eaip.all("/crawl", async (req: Request, res: Response) => {
     try {
-        eaipIndex = await crawlAIP()
-        eaipIndexTimestamp = Date.now()
-        res.json(eaipIndex)
+        res.json(await refreshIndex())
     } catch (e: any) {
         console.error("eaip crawl error", e)
         if (e instanceof AxiosError) {
@@ -27,9 +43,7 @@ eaip.all("/crawl", async (req: Request, res: Response) => {
 eaip.get("/index", async (req: Request, res: Response) => {
     if (Object.keys(eaipIndex).length === 0 || Date.now() - eaipIndexTimestamp > 24 * 60 * 60 * 1000) {
         try {
-            const aipIndex = await crawlAIP()
-            eaipIndex = aipIndex
-            eaipIndexTimestamp = Date.now()
+            await refreshIndex()
         } catch (e: any) {
             console.error("eaip crawl error", e)
         }

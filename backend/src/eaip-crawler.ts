@@ -5,9 +5,10 @@ import URL from "url"
 
 const eaipBaseUrl = `https://aro.lfv.se/content/eaip`
 
-const aipData = { airports: [] } as any
-
 export async function crawlAIP() {
+    // Build a fresh index on every crawl, so that documents removed or renamed in a new AIRAC
+    // don't linger (previously this was module-level and every crawl appended to it).
+    const aipData = { airports: [] as any[] }
     const aipUrl = await getAIP()
     console.log("AIP", aipUrl)
     const dataSourceUrl = await getDataSource(aipUrl)
@@ -48,11 +49,18 @@ export async function crawlAIP() {
             const a = $(tr).find("a[href]")
             const href = a.attr("href")
             if (a.length == 1 && href) {
+                // The eAIP shows changes in the current AIRAC inline: rows for withdrawn documents
+                // are still present but marked deletedAIRAC, and their links are dead.
+                if ($(tr).children("td.deletedAIRAC").length > 0) continue
                 const url = URL.resolve(adUrl, href)
                 if (!url.startsWith(eaipBaseUrl)) continue
-                const name = $(tr)
+                const row = $(tr).clone()
+                row.find(".deletedAIRAC").remove()
+                const name = row
                     .text()
+                    .replace(/\s+/g, " ")
                     .trim()
+                    .replace(new RegExp(`^${icao} `), "")
                     .replace(/^IAC - ICAO /, "")
                     .replace(" - ICAO", "")
                 adData.documents.push({
