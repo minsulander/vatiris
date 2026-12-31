@@ -160,17 +160,18 @@ const extraRunway = computed(() => {
 const extractWind = (text: string) => {
 
     const windPatterns = [
-        /WIND (\d{3}\/\d{2,3}KT\s+VRB BTN \d{3}\/ AND \d{3}\/)/, // WIND {wind_dir}/{wind_spd}KT VRB BTN {wind_vmin}/ AND {wind_vmax}/
-        /WIND (\d{3}\/\d{2,3}KT(?:\s+MAX \d+)?)/, // WIND {wind_dir}/{wind_spd}KT [MAX {wind_gust}]
-        /WIND (VRB \d{2,3}KT(?:\s+MAX \d+)?)/, // WIND VRB {wind_spd}KT [MAX {wind_gust}]
+        /WIND (\d{3}\/\d{1,3}KT\s+VRB BTN \d{3}\/ AND \d{3}\/)/, // WIND {wind_dir}/{wind_spd}KT VRB BTN {wind_vmin}/ AND {wind_vmax}/
+        /WIND (\d{3}\/\d{1,3}KT(?:\s+MAX \d+)?)/, // WIND {wind_dir}/{wind_spd}KT [MAX {wind_gust}]
+        /WIND (VRB \d{1,3}KT(?:\s+MAX \d+)?)/, // WIND VRB {wind_spd}KT [MAX {wind_gust}]
         /WIND (CALM)/, // WIND CALM
-        /WIND (\d{3}\sDEG\s\d{2,3}\s?KT)/
+        /WIND (\d{3}\sDEG\s\d{1,3}\s?KT)/
     ]
 
     for (const pattern of windPatterns) {
         const match = text.match(pattern)
         if (match) {
-            return match[1]
+            // Newer ATIS templates omit the leading zero on speeds (150/6KT); pad to two digits
+            return match[1].replace(/(^|[/\s])(\d)(\s?KT)/, (_, pre, spd, kt) => `${pre}0${spd}${kt}`)
         }
     }
 
